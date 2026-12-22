@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 100, "column": 0}, "map": {"version":3,"sources":["file:///F:/Project/FUNCH/frontend/src/proxy.ts"],"sourcesContent":["import { NextResponse } from \"next/server\";\nimport type { NextRequest } from \"next/server\";\n\nexport function proxy(request: NextRequest) {\n  const requestHeaders = new Headers(request.headers);\n  requestHeaders.set(\"x-pathname\", request.nextUrl.pathname);\n\n  return NextResponse.next({\n    request: {\n      headers: requestHeaders,\n    },\n  });\n}\n\nexport const config = {\n  matcher: [\"/admin/:path*\"],\n};\n"],"names":["proxy","request","requestHeaders","Headers","headers","set","nextUrl","pathname","next","config","matcher"],"mappings":";;;;;;AAAA;;AAGO,SAASA,MAAMC,OAAoB;IACxC,MAAMC,iBAAiB,IAAIC,QAAQF,QAAQG,OAAO;IAClDF,eAAeG,GAAG,CAAC,cAAcJ,QAAQK,OAAO,CAACC,QAAQ;IAEzD,OAAO,8IAAY,CAACC,IAAI,CAAC;QACvBP,SAAS;YACPG,SAASF;QACX;IACF;AACF;AAEO,MAAMO,SAAS;IACpBC,SAAS;QAAC;KAAgB;AAC5B"}}]
+}

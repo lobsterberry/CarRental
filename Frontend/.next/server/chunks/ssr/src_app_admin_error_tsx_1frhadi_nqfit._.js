@@ -1,0 +1,3 @@
+module.exports=[74167,a=>{"use strict";var b=a.i(87924);a.s(["default",0,function(){return(0,b.jsxs)("main",{className:"m-auto max-w-md p-8 text-center",children:[(0,b.jsx)("h1",{className:"text-xl font-bold",children:"เชื่อมต่อระบบหลังบ้านไม่สำเร็จ"}),(0,b.jsx)("p",{className:"my-4 text-sm text-slate-500",children:"กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"}),(0,b.jsx)("button",{className:"btn-primary px-5 py-2",onClick:()=>window.location.reload(),children:"ลองอีกครั้ง"})]})}])}];
+
+//# sourceMappingURL=src_app_admin_error_tsx_1frhadi_nqfit._.js.map

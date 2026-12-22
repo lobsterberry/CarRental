@@ -1,0 +1,178 @@
+export type LocationItem = {
+  id: string;
+  name: string;
+  nameTh: string;
+  city: string;
+  cityTh: string;
+  airportCode: string | null;
+  timeZone: string;
+};
+
+export type Country = {
+  code: string;
+  name: string;
+  english: string;
+  flag: string;
+  currencyCode?: string;
+  drivingSide?: "LEFT" | "RIGHT";
+  steering: "right" | "left";
+  city: string;
+  location: string;
+  cities: string[];
+  locations?: LocationItem[];
+};
+
+export type Car = {
+  id: string;
+  carModelId?: string;
+  carModelLocationId?: string | null;
+  availableCount?: number;
+  availabilityChecked?: boolean;
+  quotedTotal?: number;
+  quotedDays?: number;
+  quotedHours?: number;
+  transmissionType?: "AUTOMATIC" | "MANUAL";
+  categories?: string[];
+  name: string;
+  model: string;
+  brand?: string;
+  country: string;
+  city: string;
+  category: string;
+  badge: string;
+  description: string;
+  seats: number;
+  bags: number;
+  gear: string;
+  fuel: string;
+  steering: "right" | "left";
+  day: number;
+  hour: number;
+  hourlyRate?: string | number;
+  dailyRate?: string | number;
+  currencyCode?: string;
+  rating: number;
+  reviews: number;
+  features: string[];
+  provider: string;
+  color: string;
+  featured?: boolean;
+  isAvailable?: boolean;
+  licensePlate?: string;
+  locationId?: string | null;
+  location?: LocationItem | null;
+};
+
+export type SearchCriteria = {
+  country: string;
+  locationId?: string;
+  dropoffLocationId?: string;
+  location: string;
+  pickup_date: string;
+  pickup_time: string;
+  return_date: string;
+  return_time: string;
+  return_location?: string;
+  service?: string;
+};
+
+export const emptySearchCriteria: SearchCriteria = {
+  country: "",
+  location: "",
+  pickup_date: "",
+  pickup_time: "",
+  return_date: "",
+  return_time: "",
+};
+
+export function locationLabel(location: LocationItem): string {
+  return `${location.cityTh || location.city} - ${location.nameTh || location.name}${location.airportCode ? ` (${location.airportCode} Airport)` : ""}`;
+}
+
+// Resolve old bookmarked URLs once; new searches always send a branch ID.
+export function resolveLocation(
+  locations: LocationItem[],
+  id?: string,
+  label?: string,
+) {
+  if (id) return locations.find((location) => location.id === id);
+  if (!label) return undefined;
+  return (
+    locations.find(
+      (location) =>
+        locationLabel(location) === label ||
+        location.name === label ||
+        location.nameTh === label,
+    ) ??
+    locations.find(
+      (location) =>
+        (location.nameTh && label.includes(location.nameTh)) ||
+        (location.name && label.includes(location.name)),
+    )
+  );
+}
+
+export function getCountry(code: string, countries: Country[]) {
+  return countries.find((country) => country.code === code);
+}
+
+export function getSearchCities(
+  criteria: Pick<SearchCriteria, "country" | "location">,
+  countryList: Country[] = [],
+): string[] {
+  const country = getCountry(criteria.country, countryList);
+  if (!country) return [];
+  const location = criteria.location.trim().normalize("NFC");
+  return country.cities.filter((city) => location.includes(city));
+}
+
+export const money = (amount: number) => `฿${amount.toLocaleString("th-TH")}`;
+
+function wallTime(date: string, time: string) {
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)
+  )
+    return NaN;
+  const parsed = Date.parse(`${date}T${time}:00Z`);
+  return Number.isFinite(parsed) &&
+    new Date(parsed).toISOString().slice(0, 10) === date
+    ? parsed
+    : NaN;
+}
+
+// Treat inputs as wall-clock time at the destination, independent of the viewer's timezone.
+export function rentalDuration(criteria: SearchCriteria) {
+  const start = wallTime(criteria.pickup_date, criteria.pickup_time);
+  const end = wallTime(criteria.return_date, criteria.return_time);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start)
+    return null;
+  const elapsedHours = Math.ceil((end - start) / 3_600_000);
+  let days = Math.floor(elapsedHours / 24);
+  let hours = elapsedHours % 24;
+  const lateReturn = criteria.return_time > "14:00";
+  if (hours > 8 || (lateReturn && hours > 0)) {
+    days += 1;
+    hours = 0;
+  }
+  return {
+    days,
+    hours,
+    elapsedDays: Math.floor(elapsedHours / 24),
+    elapsedHours: elapsedHours % 24,
+    lateReturn,
+    label: [days > 0 ? `${days} วัน` : "", hours > 0 ? `${hours} ชั่วโมง` : ""]
+      .filter(Boolean)
+      .join(" "),
+  };
+}
+
+export function rentalTotal(
+  car: Pick<Car, "day" | "hour">,
+  criteria: SearchCriteria,
+) {
+  const duration = rentalDuration(criteria);
+  return duration
+    ? duration.days * car.day + Math.min(duration.hours * car.hour, car.day)
+    : null;
+}

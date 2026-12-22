@@ -1,0 +1,285 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/admin/members/[id]",
+      "regex": "^/api/admin/members/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/admin/members/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/auth/[action]",
+      "regex": "^/api/auth/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPaction": "nxtPaction"
+      },
+      "namedRegex": "^/api/auth/(?<nxtPaction>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/bookings/[id]/status",
+      "regex": "^/api/bookings/([^/]+?)/status(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/bookings/(?<nxtPid>[^/]+?)/status(?:/)?$"
+    },
+    {
+      "page": "/api/cars/models/[id]",
+      "regex": "^/api/cars/models/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/cars/models/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/cars/offers/[id]",
+      "regex": "^/api/cars/offers/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/cars/offers/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/cars/[id]",
+      "regex": "^/api/cars/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/cars/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/cars/[id]/schedule",
+      "regex": "^/api/cars/([^/]+?)/schedule(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/cars/(?<nxtPid>[^/]+?)/schedule(?:/)?$"
+    },
+    {
+      "page": "/api/example/[id]",
+      "regex": "^/api/example/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/example/(?<nxtPid>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/admin",
+      "regex": "^/admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin(?:/)?$"
+    },
+    {
+      "page": "/admin/bookings",
+      "regex": "^/admin/bookings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/bookings(?:/)?$"
+    },
+    {
+      "page": "/admin/cars",
+      "regex": "^/admin/cars(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/cars(?:/)?$"
+    },
+    {
+      "page": "/admin/example",
+      "regex": "^/admin/example(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/example(?:/)?$"
+    },
+    {
+      "page": "/admin/login",
+      "regex": "^/admin/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/login(?:/)?$"
+    },
+    {
+      "page": "/admin/members",
+      "regex": "^/admin/members(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/members(?:/)?$"
+    },
+    {
+      "page": "/admin/reports",
+      "regex": "^/admin/reports(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/reports(?:/)?$"
+    },
+    {
+      "page": "/api/admin/cars",
+      "regex": "^/api/admin/cars(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/cars(?:/)?$"
+    },
+    {
+      "page": "/api/admin/members",
+      "regex": "^/api/admin/members(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/members(?:/)?$"
+    },
+    {
+      "page": "/api/admin/reports",
+      "regex": "^/api/admin/reports(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/reports(?:/)?$"
+    },
+    {
+      "page": "/api/bookings",
+      "regex": "^/api/bookings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/bookings(?:/)?$"
+    },
+    {
+      "page": "/api/bookings/calculate",
+      "regex": "^/api/bookings/calculate(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/bookings/calculate(?:/)?$"
+    },
+    {
+      "page": "/api/bookings/mine",
+      "regex": "^/api/bookings/mine(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/bookings/mine(?:/)?$"
+    },
+    {
+      "page": "/api/cars",
+      "regex": "^/api/cars(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cars(?:/)?$"
+    },
+    {
+      "page": "/api/cars/bulk",
+      "regex": "^/api/cars/bulk(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cars/bulk(?:/)?$"
+    },
+    {
+      "page": "/api/cars/catalog",
+      "regex": "^/api/cars/catalog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cars/catalog(?:/)?$"
+    },
+    {
+      "page": "/api/cars/models",
+      "regex": "^/api/cars/models(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cars/models(?:/)?$"
+    },
+    {
+      "page": "/api/cars/offers",
+      "regex": "^/api/cars/offers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cars/offers(?:/)?$"
+    },
+    {
+      "page": "/api/cars/search",
+      "regex": "^/api/cars/search(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cars/search(?:/)?$"
+    },
+    {
+      "page": "/api/countries",
+      "regex": "^/api/countries(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/countries(?:/)?$"
+    },
+    {
+      "page": "/api/example",
+      "regex": "^/api/example(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/example(?:/)?$"
+    },
+    {
+      "page": "/api/locations",
+      "regex": "^/api/locations(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/locations(?:/)?$"
+    },
+    {
+      "page": "/bookings",
+      "regex": "^/bookings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/bookings(?:/)?$"
+    },
+    {
+      "page": "/icon.svg",
+      "regex": "^/icon\\.svg(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.svg(?:/)?$"
+    },
+    {
+      "page": "/search",
+      "regex": "^/search(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/search(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": true,
+    "dynamicRSCPrerender": true
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  },
+  "ppr": {
+    "chain": {
+      "headers": {
+        "next-resume": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "/api/cars/add-bulk/route": "app/api/cars/add-bulk/route.js",
+  "/api/cars/add/route": "app/api/cars/add/route.js"
+}
