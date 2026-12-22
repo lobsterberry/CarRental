@@ -57,7 +57,7 @@ export function AdminLogin() {
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600">
             F
           </span>
-          FUNCH{" "}
+          CarRental{" "}
           <span className="rounded bg-blue-950 px-2 py-1 text-xs text-blue-400">
             ADMIN
           </span>
@@ -77,11 +77,11 @@ export function AdminLogin() {
           <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
             ดูแลข้อมูลรถยนต์และความพร้อมให้บริการ
             <br />
-            สำหรับเครือข่ายรถเช่า FUNCH ทั่วโลก
+            สำหรับเครือข่ายรถเช่า CarRental ทั่วโลก
           </p>
         </div>
         <p className="relative text-xs text-slate-500">
-          FUNCH Car Rental System · Admin Portal
+          CarRental Car Rental System · Admin Portal
         </p>
       </section>
       <section className="flex items-center justify-center bg-white px-6 py-12 sm:px-12">
@@ -90,7 +90,7 @@ export function AdminLogin() {
             href="/"
             className="mb-12 block text-xl font-bold text-blue-600 lg:hidden"
           >
-            FUNCH ADMIN
+            CarRental ADMIN
           </Link>
           <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
             สำหรับผู้ดูแลระบบเท่านั้น
@@ -111,7 +111,7 @@ export function AdminLogin() {
                   required
                   autoComplete="username"
                   maxLength={254}
-                  placeholder="admin@funch.example"
+                  placeholder="admin@CarRental.example"
                   className="form-input mt-2 px-3 py-3"
                 />
               </label>

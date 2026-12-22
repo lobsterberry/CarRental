@@ -184,7 +184,7 @@ export function BookingReview({
               {bookingSnapshot(
                 booking,
                 "providerName",
-                booking.car.providerName || "FUNCH Rental",
+                booking.car.providerName || "CarRental Rental",
               )}
             </p>
             <dl className="mt-4 space-y-4">

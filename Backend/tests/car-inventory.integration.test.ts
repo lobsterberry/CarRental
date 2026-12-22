@@ -15,8 +15,8 @@ test('model inventory, allocation and one-way schedules work through HTTP', { sk
   const { hashPassword } = await import('../src/utils/password.js');
   const run = randomUUID();
   const password = 'CarsIntegration123!';
-  const email = `cars-${run}@funch.example`;
-  const guestEmail = `cars-guest-${run}@funch.example`;
+  const email = `cars-${run}@CarRental.example`;
+  const guestEmail = `cars-guest-${run}@CarRental.example`;
   await fixtureUser({ email, name: 'Car administrator', password: await hashPassword(password), role: 'ADMIN' });
   const server = createApp().listen(0, '127.0.0.1');
   await once(server, 'listening');

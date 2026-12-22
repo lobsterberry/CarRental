@@ -5,7 +5,7 @@ import type { Member } from "./account";
 
 export async function requireAdminPage(): Promise<Member> {
   const cookieStore = await cookies();
-  if (!cookieStore.has("funch_session")) redirect("/admin/login");
+  if (!cookieStore.has("CarRental_session")) redirect("/admin/login");
   const response = await fetch(
     `${process.env.BACKEND_URL || "http://localhost:5000"}/api/auth/session`,
     {

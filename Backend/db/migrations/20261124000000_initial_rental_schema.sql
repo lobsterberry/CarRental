@@ -177,7 +177,7 @@ CREATE TABLE "car_model_locations" (
     "id" TEXT NOT NULL,
     "carModelId" TEXT NOT NULL,
     "locationId" TEXT NOT NULL,
-    "providerName" TEXT NOT NULL DEFAULT 'FUNCH Rental',
+    "providerName" TEXT NOT NULL DEFAULT 'CarRental Rental',
     "hourlyRate" DECIMAL(12,2) NOT NULL,
     "dailyRate" DECIMAL(12,2) NOT NULL,
     "currencyCode" CHAR(3) NOT NULL DEFAULT 'THB',

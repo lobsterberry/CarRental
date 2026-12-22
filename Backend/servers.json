@@ -1,11 +1,11 @@
 {
   "Servers": {
     "1": {
-      "Name": "FUNCH PostgreSQL",
+      "Name": "CarRental PostgreSQL",
       "Group": "Servers",
       "Host": "postgres",
       "Port": 5432,
-      "MaintenanceDB": "funch_db",
+      "MaintenanceDB": "CarRental_db",
       "Username": "postgres",
       "SSLMode": "prefer"
     }

@@ -86,11 +86,11 @@ async function checkSeed() {
   seed();
   const seededCounts = await counts();
   const seedUser = await readSeedUser();
-  assert.equal(seedUser.email, "admin@funch.example");
+  assert.equal(seedUser.email, "admin@CarRental.example");
   assert.equal(seedUser.role, "ADMIN");
-  assert.ok(await verifyPassword("FunchDemo2026!", seedUser.password));
+  assert.ok(await verifyPassword("CarRentalDemo2026!", seedUser.password));
   const seedMember = await row("SELECT password FROM users WHERE id = $1", ["seed-user-somchai"]);
-  assert.ok(!(await verifyPassword("FunchDemo2026!", seedMember.password)));
+  assert.ok(!(await verifyPassword("CarRentalDemo2026!", seedMember.password)));
   assert.equal(seedUser.createdAt.toISOString(), "2026-09-01T00:00:00.000Z");
   await db.query('UPDATE users SET "sessionVersion" = $1 WHERE id = $2', [3, "seed-user-admin"]);
   const demoCars = await rows("SELECT " + detailFields + " FROM cars WHERE starts_with(id, $1)", ["seed-car-"]);
@@ -98,7 +98,7 @@ async function checkSeed() {
   assert.equal(new Set(demoCars.map(({ vin }) => vin)).size, demoCars.length);
   for (const car of demoCars) {
     assert.ok(car.exteriorColor);
-    assert.match(car.vin, /^FUNCH[0-9A-F]{12}$/);
+    assert.match(car.vin, /^CarRental[0-9A-F]{12}$/);
     assert.ok(Number.isInteger(car.odometerKm) && car.odometerKm > 0);
   }
   const base = demoCars.find(({ id }) => id === "seed-car-tokyo-harrier");

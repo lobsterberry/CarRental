@@ -13,7 +13,7 @@ test('real bookings persist driver details and reject overlapping concurrent res
   process.env.NODE_ENV = 'test';
   const { createApp } = await import('../src/app.js');
   const run = randomUUID();
-  const emails = [0, 1, 2, 3].map((i) => `booking-${run}-${i}@funch.example`);
+  const emails = [0, 1, 2, 3].map((i) => `booking-${run}-${i}@CarRental.example`);
   const location = await row('SELECT * FROM locations WHERE "timeZone" = $1 ORDER BY id LIMIT 1', ['Asia/Tokyo']);
   const car = await fixtureCar({
     brand: 'Audit', model: 'Temporary test car', year: 2026, licensePlate: `audit-${run}`,

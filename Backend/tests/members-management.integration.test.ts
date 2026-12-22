@@ -43,11 +43,11 @@ test('admin member management with PostgreSQL and Auth.js', { skip: !process.env
   let memberId = ''; let carId = '';
   try {
     const hash = await hashPassword(password);
-    const actor = await fixtureUser({ email: `${tag}-admin@funch.example`, name: `${tag} admin`, password: hash, role: 'ADMIN' });
+    const actor = await fixtureUser({ email: `${tag}-admin@CarRental.example`, name: `${tag} admin`, password: hash, role: 'ADMIN' });
     await admin.login(actor.email);
-    const input = { email: `${tag}-user@funch.example`, name: `${tag} Customer`, phoneNumber: '+66 81 234 5678',
+    const input = { email: `${tag}-user@CarRental.example`, name: `${tag} Customer`, phoneNumber: '+66 81 234 5678',
       role: 'USER', isActive: true, password };
-    const ordinary = await fixtureUser({ email: `${tag}-ordinary@funch.example`, name: `${tag} Ordinary`, password: hash });
+    const ordinary = await fixtureUser({ email: `${tag}-ordinary@CarRental.example`, name: `${tag} Ordinary`, password: hash });
     await member.login(ordinary.email);
 
     await t.test('anonymous and non-admin users cannot read or write member information', async () => {
@@ -155,8 +155,8 @@ test('admin member management with PostgreSQL and Auth.js', { skip: !process.env
       assert.equal((await device.request(prefix)).status, 401);
     });
     await t.test('concurrent admins cannot revoke one another using stale authorization', async () => {
-      const a = await fixtureUser({ email: `${tag}-a@funch.example`, name: tag, password: hash, role: 'ADMIN' });
-      const b = await fixtureUser({ email: `${tag}-b@funch.example`, name: tag, password: hash, role: 'ADMIN' });
+      const a = await fixtureUser({ email: `${tag}-a@CarRental.example`, name: tag, password: hash, role: 'ADMIN' });
+      const b = await fixtureUser({ email: `${tag}-b@CarRental.example`, name: tag, password: hash, role: 'ADMIN' });
       const first = client(); const second = client(); await first.login(a.email); await second.login(b.email);
       const results = await Promise.all([
         first.request(`${prefix}/${b.id}`, 'PATCH', { role: 'USER' }),

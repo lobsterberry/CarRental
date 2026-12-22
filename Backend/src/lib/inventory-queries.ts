@@ -231,7 +231,7 @@ export async function attachLegacyCar(db: Database, car: Car, imageUrl: string |
     [specification, car.options === null ? null : JSON.stringify(car.options)],
   );
   const carModelId = (model ?? (await insertRows(db, "car_models", [specification]))[0]).id;
-  const providerName = car.providerName || "FUNCH Rental";
+  const providerName = car.providerName || "CarRental Rental";
   const offer = await queryOne<{ id: string }>(
     db, `SELECT id FROM car_model_locations WHERE "carModelId" = $1 AND "locationId" = $2
       AND "providerName" = $3 AND "hourlyRate" = $4 AND "dailyRate" = $5 AND "currencyCode" = $6 LIMIT 1`,

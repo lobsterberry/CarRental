@@ -214,7 +214,7 @@ export function MembersManagement({ currentMemberId }: { currentMemberId: string
       );
       const link = document.createElement("a");
       link.href = url;
-      link.download = "funch-members.csv";
+      link.download = "CarRental-members.csv";
       document.body.appendChild(link);
       link.click();
       link.remove();

@@ -1,6 +1,6 @@
-# FUNCH Backend
+# CarRental Backend
 
-REST API สำหรับระบบเช่ารถ FUNCH ใช้ Express, TypeScript, PostgreSQL ผ่าน `pg` และ Auth.js รองรับการค้นหารถตามสาขา คำนวณราคา จองรถ ดูประวัติการจอง และจัดการรถ การจอง สมาชิก และรายงานสำหรับผู้ดูแลระบบ
+REST API สำหรับระบบเช่ารถ CarRental ใช้ Express, TypeScript, PostgreSQL ผ่าน `pg` และ Auth.js รองรับการค้นหารถตามสาขา คำนวณราคา จองรถ ดูประวัติการจอง และจัดการรถ การจอง สมาชิก และรายงานสำหรับผู้ดูแลระบบ
 
 รันคำสั่งในคู่มือนี้จากโฟลเดอร์ `backend` ส่วน Next.js frontend อยู่ในโฟลเดอร์ `frontend` ข้างกันใน workspace นี้ และตั้งค่าแยกตาม [คู่มือ frontend](../frontend/README.md)
 
@@ -13,9 +13,9 @@ REST API สำหรับระบบเช่ารถ FUNCH ใช้ Expres
 | `AUTH_SECRET` | ค่าสุ่มอย่างน้อย 32 ตัวอักษร สร้างได้ด้วย `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"` |
 | `AUTH_URL` | URL ภายนอกของ backend ค่าเริ่มต้น `http://localhost:5000` ตั้งให้ตรงกับพอร์ตที่เปิด และใช้ `https://` เมื่อให้บริการผ่าน HTTPS เพื่อเปิดใช้ Secure cookie |
 | `FRONTEND_URL` | Origin ของ frontend ที่อนุญาตให้เรียก API ค่าเริ่มต้น `http://localhost:3000` |
-| `DATABASE_URL` | ใช้เมื่อรัน backend, migration หรือ seed บนเครื่อง เช่น `postgresql://postgres:ENCODED_PASSWORD@localhost:5432/funch_db?schema=public` หากใช้ Compose ให้ใช้พอร์ตที่ตั้งใน `POSTGRES_PORT` |
-| `DOCKER_DATABASE_URL` | ใช้เมื่อรัน backend ใน Compose เช่น `postgresql://postgres:ENCODED_PASSWORD@postgres:5432/funch_db?schema=public` หากเว้นไว้ Compose จะใช้ `DATABASE_URL` |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | บัญชีและฐานข้อมูล PostgreSQL ของ Compose ค่าเริ่มต้นของผู้ใช้และฐานข้อมูลคือ `postgres` และ `funch_db` ให้ตั้งรหัสผ่านและใช้ค่าเดียวกันใน URL โดย URL-encode อักขระพิเศษในรหัสผ่าน |
+| `DATABASE_URL` | ใช้เมื่อรัน backend, migration หรือ seed บนเครื่อง เช่น `postgresql://postgres:ENCODED_PASSWORD@localhost:5432/CarRental_db?schema=public` หากใช้ Compose ให้ใช้พอร์ตที่ตั้งใน `POSTGRES_PORT` |
+| `DOCKER_DATABASE_URL` | ใช้เมื่อรัน backend ใน Compose เช่น `postgresql://postgres:ENCODED_PASSWORD@postgres:5432/CarRental_db?schema=public` หากเว้นไว้ Compose จะใช้ `DATABASE_URL` |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | บัญชีและฐานข้อมูล PostgreSQL ของ Compose ค่าเริ่มต้นของผู้ใช้และฐานข้อมูลคือ `postgres` และ `CarRental_db` ให้ตั้งรหัสผ่านและใช้ค่าเดียวกันใน URL โดย URL-encode อักขระพิเศษในรหัสผ่าน |
 | `PGADMIN_DEFAULT_EMAIL`, `PGADMIN_DEFAULT_PASSWORD` | บัญชี pgAdmin ที่ Compose ใช้ ควรกำหนดทั้งสองค่าแม้จะเปิดเฉพาะบริการ `postgres` เพราะ Compose อ่านค่าจากไฟล์เดียวกัน |
 | `SEED_USER_PASSWORD` | รหัสผ่านสำหรับบัญชีสมาชิกตัวอย่างที่สร้างใหม่ ตั้งอย่างน้อย 12 ตัวอักษร หากเว้นว่าง seed จะสุ่มรหัสผ่านให้ |
 
@@ -41,7 +41,7 @@ docker compose up -d --build backend
 
 ดู log ด้วย `docker compose logs -f backend` และหยุดบริการด้วย `docker compose down`
 
-pgAdmin ใช้บัญชีจาก `PGADMIN_DEFAULT_EMAIL` และ `PGADMIN_DEFAULT_PASSWORD` รายการเซิร์ฟเวอร์ `FUNCH PostgreSQL` ใน [`servers.json`](servers.json) ใช้ `postgres:5432` พร้อมชื่อผู้ใช้และฐานข้อมูลค่าเริ่มต้น กรอก `POSTGRES_PASSWORD` ตอนเชื่อมต่อ และปรับการตั้งค่าเซิร์ฟเวอร์หากเปลี่ยนชื่อผู้ใช้หรือชื่อฐานข้อมูล
+pgAdmin ใช้บัญชีจาก `PGADMIN_DEFAULT_EMAIL` และ `PGADMIN_DEFAULT_PASSWORD` รายการเซิร์ฟเวอร์ `CarRental PostgreSQL` ใน [`servers.json`](servers.json) ใช้ `postgres:5432` พร้อมชื่อผู้ใช้และฐานข้อมูลค่าเริ่มต้น กรอก `POSTGRES_PASSWORD` ตอนเชื่อมต่อ และปรับการตั้งค่าเซิร์ฟเวอร์หากเปลี่ยนชื่อผู้ใช้หรือชื่อฐานข้อมูล
 
 ## รัน backend บนเครื่อง
 
@@ -72,11 +72,11 @@ Frontend เรียก backend ผ่าน Next.js API routes ตั้ง `B
 
 | ข้อมูลเข้าสู่ระบบ | ค่า |
 | --- | --- |
-| อีเมล | `admin@funch.example` |
-| รหัสผ่านเริ่มต้น | `FunchDemo2026!` |
+| อีเมล | `admin@CarRental.example` |
+| รหัสผ่านเริ่มต้น | `CarRentalDemo2026!` |
 | สิทธิ์ (Role) | `ADMIN` |
 
-`SEED_USER_PASSWORD` ใช้กำหนดรหัสผ่านของสมาชิกตัวอย่างที่สร้างใหม่ เช่น `somchai@funch.example` การรัน seed ซ้ำจะเก็บรหัสผ่านเดิมของบัญชีที่มีอยู่แล้ว ดูรายการข้อมูลตัวอย่างและคำสั่ง seed เฉพาะรถใน [คู่มือ seed](docs/seed.md)
+`SEED_USER_PASSWORD` ใช้กำหนดรหัสผ่านของสมาชิกตัวอย่างที่สร้างใหม่ เช่น `somchai@CarRental.example` การรัน seed ซ้ำจะเก็บรหัสผ่านเดิมของบัญชีที่มีอยู่แล้ว ดูรายการข้อมูลตัวอย่างและคำสั่ง seed เฉพาะรถใน [คู่มือ seed](docs/seed.md)
 
 ## API
 

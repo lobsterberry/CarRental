@@ -55,7 +55,7 @@ router.get("/", async (req, res, next) => {
     if ("csv" in result) {
       res
         .type("text/csv; charset=utf-8")
-        .attachment(`funch-booking-report-${input.start}-${input.end}.csv`)
+        .attachment(`CarRental-booking-report-${input.start}-${input.end}.csv`)
         .send(result.csv);
     } else res.json({ success: true, data: result.data });
   } catch (error) {

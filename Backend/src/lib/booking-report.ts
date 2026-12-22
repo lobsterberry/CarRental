@@ -343,7 +343,7 @@ export function reportCsv(bookings: ReportBooking[], input: ReportInput) {
   };
   const summary = reportSummary(bookings);
   const rows: unknown[][] = [
-    ["FUNCH รายงานสรุปยอดจองรถ"],
+    ["CarRental รายงานสรุปยอดจองรถ"],
     [
       "เริ่ม",
       input.start,

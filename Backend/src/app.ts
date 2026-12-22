@@ -42,7 +42,7 @@ export function createApp() {
       await databasePool().query("SELECT 1");
       res.json({
         status: "ok",
-        service: "funch-backend",
+        service: "CarRental-backend",
         timestamp: new Date().toISOString(),
         database: "connected",
       });
@@ -51,7 +51,7 @@ export function createApp() {
         .status(503)
         .json({
           status: "error",
-          service: "funch-backend",
+          service: "CarRental-backend",
           database: "disconnected",
         });
     }
@@ -66,7 +66,7 @@ export function createApp() {
   app.use("/api/locations", locationRoutes);
   app.get("/", (_req, res) => {
     res.json({
-      message: "Welcome to FUNCH Car Rental Backend API",
+      message: "Welcome to CarRental Car Rental Backend API",
       endpoints: {
         health: "/health",
         countries: "/api/countries",

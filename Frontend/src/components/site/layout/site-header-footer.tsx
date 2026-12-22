@@ -126,7 +126,7 @@ export function Header({
           <Link
             href="/"
             onClick={scrollHomeTop}
-            aria-label="FUNCH Drive หน้าแรก"
+            aria-label="CarRental Drive หน้าแรก"
             className="flex shrink-0 items-center gap-2"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold text-white shadow-sm">
@@ -134,7 +134,7 @@ export function Header({
             </span>
             <span className={member ? "hidden min-[440px]:block" : "hidden min-[360px]:block"}>
               <span className="flex items-center text-xl font-bold tracking-tight text-slate-900">
-                FUNCH{" "}
+                CarRental{" "}
                 <span className="ml-1 text-base font-semibold text-blue-600">
                   Drive
                 </span>
@@ -263,7 +263,7 @@ export function Footer() {
     <footer className="mt-auto border-t border-slate-200 bg-white px-4 py-8 text-xs text-slate-500 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <strong className="text-slate-800">FUNCH Car Rental System</strong>
+          <strong className="text-slate-800">CarRental Car Rental System</strong>
           <span>•</span>
           <span>เดินทางอย่างมั่นใจ ในทุกจุดหมาย</span>
         </div>

@@ -14,9 +14,9 @@ test('Auth.js HTTP flow with PostgreSQL', { skip: !process.env.AUTH_TEST_DATABAS
   const { createApp } = await import('../src/app.js');
   const { hashPassword, verifyPassword } = await import('../src/utils/password.js');
   const runId = randomUUID();
-  const email = `auth-${runId}@funch.example`;
-  const adminEmail = `admin-${runId}@funch.example`;
-  const guestEmail = `guest-${runId}@funch.example`;
+  const email = `auth-${runId}@CarRental.example`;
+  const adminEmail = `admin-${runId}@CarRental.example`;
+  const guestEmail = `guest-${runId}@CarRental.example`;
   const password = 'ExamplePassword123!';
   const server = createApp().listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -96,7 +96,7 @@ test('Auth.js HTTP flow with PostgreSQL', { skip: !process.env.AUTH_TEST_DATABAS
     await t.test('tampered cookies cannot impersonate an authenticated user', async () => {
       const attacker = clients();
       for (const [name, value] of member.cookies) attacker.cookies.set(name, value);
-      attacker.cookies.set('funch_session', 'invalid-session-token');
+      attacker.cookies.set('CarRental_session', 'invalid-session-token');
       assert.equal((await attacker.request('/api/auth/me')).response.status, 401);
     });
     await t.test('members cannot access admin routes or impersonate another member', async () => {

@@ -106,7 +106,7 @@ export function OfferForm({
               disabled={Boolean(offer)}
               name="providerName"
               maxLength={150}
-              defaultValue={offer?.providerName || "FUNCH Rental"}
+              defaultValue={offer?.providerName || "CarRental Rental"}
               className="form-input"
             />
           </Field>

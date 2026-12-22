@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { requireAdminPage } from '@/lib/admin-session';
 import { BookingsManagement } from '@/components/admin/bookings/bookings-management';
 
-export const metadata: Metadata = { title: 'ระบบอนุมัติการจอง | FUNCH Admin' };
+export const metadata: Metadata = { title: 'ระบบอนุมัติการจอง | CarRental Admin' };
 
 async function ProtectedBookings() {
   await requireAdminPage();

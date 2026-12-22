@@ -320,7 +320,7 @@ router.post("/", requireJson, bookingLimiter, async (req, res, next) => {
             model: specification.model,
             year: allocated.year,
             licensePlate: allocated.licensePlate,
-            providerName: selected.providerName || "FUNCH Rental",
+            providerName: selected.providerName || "CarRental Rental",
             seats: specification.seats,
             transmission: specification.transmission,
             fuelType: specification.fuelType,

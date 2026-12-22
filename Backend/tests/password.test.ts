@@ -13,8 +13,8 @@ test('password hashes are salted and verify without accepting a wrong password',
 
 test('existing seed hashes remain compatible', async () => {
   const salt = '0123456789abcdef0123456789abcdef';
-  const hash = `scrypt$${salt}$${scryptSync('FunchDemo2026!', salt, 64).toString('hex')}`;
-  assert.equal(await verifyPassword('FunchDemo2026!', hash), true);
+  const hash = `scrypt$${salt}$${scryptSync('CarRentalDemo2026!', salt, 64).toString('hex')}`;
+  assert.equal(await verifyPassword('CarRentalDemo2026!', hash), true);
 });
 
 test('plaintext and malformed stored passwords are rejected', async () => {

@@ -52,7 +52,7 @@ export function formatCar(car: any) {
     rating: Number(car.rating) || 4.8,
     reviews: car.reviewCount || 0,
     features,
-    provider: car.providerName || "FUNCH Rental",
+    provider: car.providerName || "CarRental Rental",
     color,
     featured: Boolean(car.isFeatured),
     isAvailable: car.isAvailable !== false,

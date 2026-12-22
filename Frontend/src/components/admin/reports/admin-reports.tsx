@@ -384,7 +384,7 @@ export function AdminReports({ today }: { today: string }) {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = `funch-booking-report-${data.filters.start}-${data.filters.end}.csv`;
+      anchor.download = `CarRental-booking-report-${data.filters.start}-${data.filters.end}.csv`;
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
@@ -421,7 +421,7 @@ export function AdminReports({ today }: { today: string }) {
             รายงานสรุปยอดจองรถ
           </h1>
           <p className="mt-2 text-xs leading-6 text-slate-500">
-            ภาพรวมการจอง มูลค่าการเช่า และผลการดำเนินงานของ FUNCH
+            ภาพรวมการจอง มูลค่าการเช่า และผลการดำเนินงานของ CarRental
           </p>
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
@@ -1071,7 +1071,7 @@ export function AdminReports({ today }: { today: string }) {
             </div>
           </section>
           <footer className="flex flex-wrap items-center justify-between gap-2 pb-2 text-[10px] leading-5 text-slate-400">
-            <span>FUNCH • Car Booking Analytics & Financial Report</span>
+            <span>CarRental • Car Booking Analytics & Financial Report</span>
             <span>
               อัปเดต {dateTimeLabel(data.generatedAt)} • {data.timeZone}
             </span>

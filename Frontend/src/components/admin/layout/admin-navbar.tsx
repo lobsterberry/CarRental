@@ -57,7 +57,7 @@ export function AdminNavbar({
         </button>
         <div>
           <p className="text-[11px] text-slate-400">
-            FUNCH <span className="mx-2">/</span> ระบบหลังบ้าน
+            CarRental <span className="mx-2">/</span> ระบบหลังบ้าน
           </p>
           <p className="mt-0.5 text-sm font-semibold text-slate-800">
             {label?.title ?? "ระบบหลังบ้าน"}{" "}

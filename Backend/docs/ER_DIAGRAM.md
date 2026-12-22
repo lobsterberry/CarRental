@@ -1,6 +1,6 @@
-# Entity-Relationship (ER) Diagram - FUNCH Car Rental System
+# Entity-Relationship (ER) Diagram - CarRental Car Rental System
 
-เอกสารแสดงโครงสร้างฐานข้อมูลและแผนภาพแสดงความสัมพันธ์ของข้อมูล (Entity-Relationship Diagram) สำหรับระบบบริการเช่ารถยนต์ **FUNCH** โดยอ้างอิงจากข้อกำหนดใน `Assignment.md`, [SQL migrations](../db/migrations/), และโครงสร้างรุ่นรถและข้อเสนอรายสาขา ใน `backend/docs/cars.md`
+เอกสารแสดงโครงสร้างฐานข้อมูลและแผนภาพแสดงความสัมพันธ์ของข้อมูล (Entity-Relationship Diagram) สำหรับระบบบริการเช่ารถยนต์ **CarRental** โดยอ้างอิงจากข้อกำหนดใน `Assignment.md`, [SQL migrations](../db/migrations/), และโครงสร้างรุ่นรถและข้อเสนอรายสาขา ใน `backend/docs/cars.md`
 
 ---
 
@@ -242,7 +242,7 @@ erDiagram
 - **`id` (PK)**: รหัสข้อเสนอ (UUID)
 - **`carModelId` (FK)**: เชื่อมกับ `CarModel.id`
 - **`locationId` (FK)**: เชื่อมกับ `Location.id`
-- **`providerName`**: ชื่อผู้ให้บริการ เช่น "FUNCH Rental"
+- **`providerName`**: ชื่อผู้ให้บริการ เช่น "CarRental Rental"
 - **`hourlyRate`**: อัตราค่าเช่ารายชั่วโมง (บาท)
 - **`dailyRate`**: อัตราค่าเช่ารายวัน (บาท)
 - **`turnaroundMinutes`**: เวลาสำหรับเตรียมรถ/ทำความสะอาดหลังส่งคืน (ค่าเริ่มต้น 60 นาที)

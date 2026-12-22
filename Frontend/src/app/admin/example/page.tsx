@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { requireAdminPage } from '@/lib/admin-session';
 import { ExamplePage } from '@/components/admin/example/example-page';
 
-export const metadata: Metadata = { title: 'หน้าตัวอย่าง | FUNCH Admin' };
+export const metadata: Metadata = { title: 'หน้าตัวอย่าง | CarRental Admin' };
 
 async function ProtectedExamplePage() {
   await requireAdminPage();

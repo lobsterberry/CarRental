@@ -1,8 +1,8 @@
 {
-  "name": "funch-backend",
+  "name": "CarRental-backend",
   "version": "1.0.0",
   "type": "module",
-  "description": "Backend API for Car Rental System (FUNCH)",
+  "description": "Backend API for Car Rental System (CarRental)",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

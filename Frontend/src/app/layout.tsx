@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FUNCH | ระบบเช่ารถยนต์",
-  description: "FUNCH Car Rental System",
+  title: "CarRental | ระบบเช่ารถยนต์",
+  description: "CarRental Car Rental System",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

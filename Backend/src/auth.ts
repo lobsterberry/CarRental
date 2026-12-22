@@ -7,7 +7,7 @@ import { emailSchema, passwordSchema, registrationData, registrationSchema } fro
 import { changePassword, createUser, publicUser, publicUserById, userByEmail, userPassword, userSession } from "./lib/users.js";
 import { hashPassword, verifyPassword } from "./utils/password.js";
 
-export const SESSION_COOKIE = "funch_session";
+export const SESSION_COOKIE = "CarRental_session";
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 
 const credentialsSchema = z.object({

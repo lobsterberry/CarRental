@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { requireAdminPage } from '@/lib/admin-session';
 import { MembersManagement } from '@/components/admin/members/members-management';
 
-export const metadata: Metadata = { title: 'จัดการสมาชิก | FUNCH Admin' };
+export const metadata: Metadata = { title: 'จัดการสมาชิก | CarRental Admin' };
 
 async function ProtectedMembers() {
   const member = await requireAdminPage();

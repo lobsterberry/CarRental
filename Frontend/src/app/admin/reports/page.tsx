@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { AdminReports } from '@/components/admin/reports/admin-reports';
 
-export const metadata = { title: 'รายงานสรุปยอดจองรถ | FUNCH Admin' };
+export const metadata = { title: 'รายงานสรุปยอดจองรถ | CarRental Admin' };
 
 async function ReportPage() {
   await connection();

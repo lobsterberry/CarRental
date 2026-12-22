@@ -1,6 +1,6 @@
-# Schema และข้อมูลตัวอย่าง FUNCH
+# Schema และข้อมูลตัวอย่าง CarRental
 
-ข้อมูลตัวอย่างอ้างอิง [Assignment.md](../Assignment.md) และ wireframes ใน `docs/wireframes` ของ repository `FUNCH-frontend`
+ข้อมูลตัวอย่างอ้างอิง [Assignment.md](../Assignment.md) และ wireframes ใน `docs/wireframes` ของ repository `CarRental-frontend`
 
 ## ตั้งค่าฐานข้อมูลสำหรับพัฒนา
 
@@ -51,7 +51,7 @@ docker compose up -d backend
 | บัญชี | แอดมิน 1 บัญชี สมาชิกที่เปิดใช้งาน 3 บัญชี และสมาชิกที่ปิดใช้งาน 1 บัญชี |
 | การจอง | 11 รายการ ครบทั้ง `PENDING`, `APPROVED`, `REJECTED`, `CANCELLED` และ `COMPLETED` รวมตัวอย่างรับรถที่ฮาเนดะและคืนที่สถานีโตเกียว |
 
-บัญชีแอดมินตัวอย่าง `admin@funch.example` มี Role `ADMIN` และใช้รหัสผ่าน `FunchDemo2026!` เมื่อสร้างครั้งแรก ส่วนบัญชีสมาชิก เช่น `somchai@funch.example` ใช้รหัสผ่านจาก `SEED_USER_PASSWORD` หากกำหนดไว้ตอนสร้างบัญชี รหัสผ่านถูกเก็บเป็นแฮชรูปแบบ `scrypt$salt$hash` ดู [คู่มือ Auth API](../AUTH.md)
+บัญชีแอดมินตัวอย่าง `admin@CarRental.example` มี Role `ADMIN` และใช้รหัสผ่าน `CarRentalDemo2026!` เมื่อสร้างครั้งแรก ส่วนบัญชีสมาชิก เช่น `somchai@CarRental.example` ใช้รหัสผ่านจาก `SEED_USER_PASSWORD` หากกำหนดไว้ตอนสร้างบัญชี รหัสผ่านถูกเก็บเป็นแฮชรูปแบบ `scrypt$salt$hash` ดู [คู่มือ Auth API](../AUTH.md)
 
 ชุดข้อมูลฮาเนดะมีรถต้นแบบพร้อมบริการ 18 รุ่น ตัวอย่างทริปวันที่ 20 พ.ย. 2026 เวลา 10:00 ถึง 22 พ.ย. เวลา 15:00 ตามเวลาญี่ปุ่น คิดเป็น 3 วัน ราคา Harrier, Serena, Model 3 และ Corolla Cross คือ 6,600, 7,800, 9,300 และ 5,400 บาทตามลำดับ
 

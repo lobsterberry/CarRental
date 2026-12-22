@@ -1,8 +1,8 @@
-name: funch-frontend
+name: CarRental-frontend
 
 services:
   frontend:
-    image: funch-frontend:dev
+    image: CarRental-frontend:dev
     build:
       context: .
       target: development

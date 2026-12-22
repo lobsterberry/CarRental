@@ -45,8 +45,8 @@ test('admin reports aggregate persisted bookings with authorized filters and com
   let carId = ''; let locationId = ''; const countryCodes: string[] = [];
   try {
     const hash = await hashPassword(password);
-    const actor = await fixtureUser({ email: `${tag}-admin@funch.example`, name: 'Report Admin', password: hash, role: 'ADMIN' });
-    const customer = await fixtureUser({ email: `${tag}-user@funch.example`, name: 'Report Customer', password: hash });
+    const actor = await fixtureUser({ email: `${tag}-admin@CarRental.example`, name: 'Report Admin', password: hash, role: 'ADMIN' });
+    const customer = await fixtureUser({ email: `${tag}-user@CarRental.example`, name: 'Report Customer', password: hash });
     await admin.login(actor.email); await member.login(customer.email);
     const countries = await queryRows<{ code: string }>(databasePool(), `
       INSERT INTO countries (code, name, "nameTh", flag, "currencyCode", "drivingSide")
@@ -106,7 +106,7 @@ test('admin reports aggregate persisted bookings with authorized filters and com
       assert.equal(page.pagination.page, 6); assert.equal(page.bookings.length, 1); assert.equal(page.summary.total, 6);
       const csv = await admin.request(prefix + query + '&pageSize=1&format=csv');
       assert.match(csv.headers.get('content-type')!, /text\/csv/);
-      assert.match(csv.headers.get('content-disposition')!, /funch-booking-report-2090-11-01-2090-11-02.csv/);
+      assert.match(csv.headers.get('content-disposition')!, /CarRental-booking-report-2090-11-01-2090-11-02.csv/);
       assert.equal(csv.text.split('Original Historical').length - 1, 6);
       assert.match(csv.text, /99.99/);
     });

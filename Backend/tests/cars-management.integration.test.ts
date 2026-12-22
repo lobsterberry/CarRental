@@ -15,8 +15,8 @@ test('admin login and car management HTTP flow', { skip: !process.env.AUTH_TEST_
   const { hashPassword } = await import('../src/utils/password.js');
   const runId = randomUUID();
   const password = 'AdminTestPassword123!';
-  const adminEmail = `cars-admin-${runId}@funch.example`;
-  const memberEmail = `cars-member-${runId}@funch.example`;
+  const adminEmail = `cars-admin-${runId}@CarRental.example`;
+  const memberEmail = `cars-member-${runId}@CarRental.example`;
   const server = createApp().listen(0, '127.0.0.1');
   await once(server, 'listening');
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;

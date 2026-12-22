@@ -42,8 +42,8 @@ test('admin booking approval lists real data and prevents stale reviews', { skip
   let carId = '';
   try {
     const hash = await hashPassword(password);
-    const actor = await fixtureUser({ email: `${tag}-admin@funch.example`, name: `${tag} Admin`, password: hash, role: 'ADMIN' });
-    const user = await fixtureUser({ email: `${tag}-user@funch.example`, name: `${tag} Customer`, phoneNumber: '+66 89 123 4567', password: hash });
+    const actor = await fixtureUser({ email: `${tag}-admin@CarRental.example`, name: `${tag} Admin`, password: hash, role: 'ADMIN' });
+    const user = await fixtureUser({ email: `${tag}-user@CarRental.example`, name: `${tag} Customer`, phoneNumber: '+66 89 123 4567', password: hash });
     await admin.login(actor.email); await member.login(user.email);
     const location = await row('SELECT * FROM locations WHERE "timeZone" = $1 ORDER BY id LIMIT 1', ['Asia/Tokyo']);
     const car = await fixtureCar({ brand: 'Approval', model: 'Test vehicle', year: 2026,

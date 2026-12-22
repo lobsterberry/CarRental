@@ -41,7 +41,7 @@ export function AdminSidebar({
             </span>
             <span>
               <span className="font-bold text-white">
-                FUNCH{" "}
+                CarRental{" "}
                 <span className="ml-1 rounded bg-blue-950 px-1.5 py-1 text-[10px] text-blue-400">
                   ADMIN V2
                 </span>
@@ -64,7 +64,7 @@ export function AdminSidebar({
           <p className="mt-1 text-xs font-medium text-emerald-400">
             {network
               ? `${network.summary.locations} สาขาใน ${network.summary.countries} ประเทศ`
-              : "FUNCH Car Network"}
+              : "CarRental Car Network"}
           </p>
           {network && (
             <div className="mt-2 flex flex-wrap gap-2 text-lg">

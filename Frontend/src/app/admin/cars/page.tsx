@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { requireAdminPage } from "@/lib/admin-session";
 import { CarsManagement } from "@/components/admin/cars/cars-management";
 
-export const metadata: Metadata = { title: "รุ่นรถและฝูงรถยนต์ | FUNCH Admin" };
+export const metadata: Metadata = { title: "รุ่นรถและฝูงรถยนต์ | CarRental Admin" };
 
 async function ProtectedCars() { await requireAdminPage(); return <CarsManagement />; }
 

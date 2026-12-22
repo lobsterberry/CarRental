@@ -262,8 +262,8 @@ export function BookingDialog({
       title={
         authOnly
           ? tab === "login"
-            ? "เข้าสู่ระบบ FUNCH"
-            : "สมัครสมาชิก FUNCH"
+            ? "เข้าสู่ระบบ CarRental"
+            : "สมัครสมาชิก CarRental"
           : `จอง ${car?.name ?? "รถยนต์"}`
       }
       onClose={() => {

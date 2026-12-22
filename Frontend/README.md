@@ -1,6 +1,6 @@
-# FUNCH Frontend
+# CarRental Frontend
 
-เว็บระบบเช่ารถ FUNCH ใช้ Next.js 16 App Router, React 19, TypeScript และ Tailwind CSS 4 รองรับการค้นหารถรายสาขา คำนวณราคา จองรถ ดูประวัติการจอง และจัดการข้อมูลผ่านหน้าผู้ดูแลระบบ
+เว็บระบบเช่ารถ CarRental ใช้ Next.js 16 App Router, React 19, TypeScript และ Tailwind CSS 4 รองรับการค้นหารถรายสาขา คำนวณราคา จองรถ ดูประวัติการจอง และจัดการข้อมูลผ่านหน้าผู้ดูแลระบบ
 
 ## เริ่มใช้งานบนเครื่อง
 
@@ -30,7 +30,7 @@
 | `FRONTEND_URL` ฝั่ง backend | Origin ที่ผู้ใช้เปิดเว็บไซต์จริง เช่น `http://localhost:3000` ตั้งให้ตรงเมื่อเปลี่ยนพอร์ตหรือโดเมน |
 | `AUTH_URL` ฝั่ง backend | ตั้งเป็น URL แบบ `https://` เมื่อให้บริการผ่าน HTTPS เพื่อเปิดใช้ Secure cookie |
 
-หลัง seed ใช้ `somchai@funch.example` สำหรับทดสอบหน้าสมาชิก หรือ `admin@funch.example` สำหรับ `/admin/login` รหัสผ่านใช้ค่าที่กำหนดใน `SEED_USER_PASSWORD` ตอนสร้างบัญชี ดู [คู่มือ Auth API](../backend/AUTH.md)
+หลัง seed ใช้ `somchai@CarRental.example` สำหรับทดสอบหน้าสมาชิก หรือ `admin@CarRental.example` สำหรับ `/admin/login` รหัสผ่านใช้ค่าที่กำหนดใน `SEED_USER_PASSWORD` ตอนสร้างบัญชี ดู [คู่มือ Auth API](../backend/AUTH.md)
 
 ## Docker Compose
 

@@ -139,7 +139,7 @@ async function main() {
   );
   const seededUsers = await Promise.all(users.map(async (user) => ({
     ...user,
-    password: await hashPassword(user.id === "seed-user-admin" ? "FunchDemo2026!" : memberPassword),
+    password: await hashPassword(user.id === "seed-user-admin" ? "CarRentalDemo2026!" : memberPassword),
   })));
   const firstNewMemberBooking = Math.min(...bookings
     .filter(({ userId }) => userId === "seed-user-new-member")

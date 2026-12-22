@@ -42,7 +42,7 @@ test('membersCsv exports UTF-8 BOM, neutralizes spreadsheet formulas, and escape
     {
       id: 'm1',
       name: '=cmd|"calc"',
-      email: 'admin@funch.example',
+      email: 'admin@CarRental.example',
       phoneNumber: '+66812345678',
       firstName: null,
       lastName: null,
@@ -56,7 +56,7 @@ test('membersCsv exports UTF-8 BOM, neutralizes spreadsheet formulas, and escape
     {
       id: 'm2',
       name: 'Somchai "Test"',
-      email: 'somchai@funch.example',
+      email: 'somchai@CarRental.example',
       phoneNumber: null,
       firstName: null,
       lastName: null,

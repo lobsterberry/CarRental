@@ -77,7 +77,7 @@ export function demoVehicleDetails(id: string) {
   const sample = Number.parseInt(hash.slice(-8), 16);
   return {
     exteriorColor: demoExteriorColors[sample % demoExteriorColors.length],
-    vin: `FUNCH${hash.slice(0, 12).toUpperCase()}`,
+    vin: `CarRental${hash.slice(0, 12).toUpperCase()}`,
     odometerKm: 8_000 + (sample % 48_000),
   };
 }
@@ -99,7 +99,7 @@ function car(spec: CarSpec, index: number) {
     fuelType: spec.fuelType ?? 'Hybrid', transmission: spec.transmission ?? 'E-CVT',
     transmissionType: spec.transmissionType ?? 'AUTOMATIC',
     description: spec.description ?? `${spec.brand} ${spec.model} สำหรับการเดินทางใน${location.cityTh}`,
-    providerName: spec.providerName ?? `FUNCH ${location.city} Demo Rental`,
+    providerName: spec.providerName ?? `CarRental ${location.city} Demo Rental`,
     featureCodes: features, options: features.map((code) => ({ code, label: featureLabels[code], included: true })),
     rating: spec.rating ?? 4.7, reviewCount: spec.reviewCount ?? 24,
     badge: spec.badge ?? null, isFeatured: spec.featuredOrder !== undefined,
@@ -144,11 +144,11 @@ const carSpecs: CarSpec[] = [
 export const cars = carSpecs.map(car);
 
 export const users = [
-  { id: 'seed-user-admin', email: 'admin@funch.example', name: 'FUNCH Admin', firstName: 'FUNCH', lastName: 'Admin', phoneNumber: '+66000000001', role: 'ADMIN', isActive: true },
-  { id: 'seed-user-somchai', email: 'somchai@funch.example', name: 'สมชาย ใจดี (Somchai Jaidee)', firstName: 'Somchai', lastName: 'Jaidee', phoneNumber: '+66000000002', role: 'USER', isActive: true },
-  { id: 'seed-user-emily', email: 'emily@funch.example', name: 'Emily Carter', firstName: 'Emily', lastName: 'Carter', phoneNumber: '+440000000003', role: 'USER', isActive: true },
-  { id: 'seed-user-new-member', email: 'new.member@funch.example', name: 'Narin Suksan', firstName: 'Narin', lastName: 'Suksan', phoneNumber: '+66000000004', role: 'USER', isActive: true },
-  { id: 'seed-user-inactive', email: 'inactive@funch.example', name: 'Inactive Demo Member', firstName: 'Inactive', lastName: 'Member', phoneNumber: null, role: 'USER', isActive: false },
+  { id: 'seed-user-admin', email: 'admin@CarRental.example', name: 'CarRental Admin', firstName: 'CarRental', lastName: 'Admin', phoneNumber: '+66000000001', role: 'ADMIN', isActive: true },
+  { id: 'seed-user-somchai', email: 'somchai@CarRental.example', name: 'สมชาย ใจดี (Somchai Jaidee)', firstName: 'Somchai', lastName: 'Jaidee', phoneNumber: '+66000000002', role: 'USER', isActive: true },
+  { id: 'seed-user-emily', email: 'emily@CarRental.example', name: 'Emily Carter', firstName: 'Emily', lastName: 'Carter', phoneNumber: '+440000000003', role: 'USER', isActive: true },
+  { id: 'seed-user-new-member', email: 'new.member@CarRental.example', name: 'Narin Suksan', firstName: 'Narin', lastName: 'Suksan', phoneNumber: '+66000000004', role: 'USER', isActive: true },
+  { id: 'seed-user-inactive', email: 'inactive@CarRental.example', name: 'Inactive Demo Member', firstName: 'Inactive', lastName: 'Member', phoneNumber: null, role: 'USER', isActive: false },
 ] satisfies Omit<Member, 'createdAt' | 'updatedAt'>[];
 
 // Explicit expected allocations are fixtures from the assignment, not calculated
@@ -170,17 +170,17 @@ type BookingSpec = {
 };
 
 const bookingSpecs: BookingSpec[] = [
-  { number: 'FUNCH-DEMO-001', car: 'tokyo-harrier', user: 'somchai', start: '2026-11-24T10:00:00+09:00', end: '2026-11-26T15:00:00+09:00', days: 3, hours: 0, status: 'PENDING', reason: 'คืนหลัง 14:00 คิดเป็น 3 วันเต็ม' },
-  { number: 'FUNCH-DEMO-002', car: 'tokyo-serena', user: 'new-member', start: '2026-11-27T10:00:00+09:00', end: '2026-11-29T15:00:00+09:00', days: 3, hours: 0, status: 'PENDING', source: 'REGISTER_AND_BOOK', reason: 'สมาชิกใหม่พร้อมจอง รอแอดมินอนุมัติ' },
-  { number: 'FUNCH-DEMO-003', car: 'tokyo-model3', user: 'emily', start: '2026-11-27T10:00:00+09:00', end: '2026-11-28T11:00:00+09:00', days: 1, hours: 1, status: 'APPROVED', reason: '1 วัน 1 ชั่วโมง', note: 'ตรวจสอบเอกสารแล้ว อนุมัติโดยแอดมิน' },
-  { number: 'FUNCH-DEMO-004', car: 'bangkok-city', user: 'somchai', start: '2026-11-10T10:00:00+07:00', end: '2026-11-10T12:00:00+07:00', days: 0, hours: 2, status: 'COMPLETED', reason: '10:00–12:00 = 2 ชั่วโมง', note: 'คืนรถเรียบร้อย' },
-  { number: 'FUNCH-DEMO-005', car: 'phuket-yaris-cross', user: 'new-member', start: '2026-11-28T10:00:00+07:00', end: '2026-11-28T15:00:00+07:00', days: 1, hours: 0, status: 'REJECTED', source: 'REGISTER_AND_BOOK', reason: 'คืนเกิน 14:00 = 1 วัน', note: 'ข้อมูลใบขับขี่ไม่ครบถ้วน' },
-  { number: 'FUNCH-DEMO-006', car: 'london-bmw', user: 'emily', start: '2026-11-28T10:00:00+00:00', end: '2026-11-29T11:00:00+00:00', days: 1, hours: 1, status: 'CANCELLED', reason: '1 วัน 1 ชั่วโมง', note: 'ลูกค้ายกเลิกก่อนการอนุมัติ' },
-  { number: 'FUNCH-DEMO-007', car: 'frankfurt-modely', user: 'emily', start: '2026-11-05T04:00:00+01:00', end: '2026-11-05T13:00:00+01:00', days: 1, hours: 0, status: 'COMPLETED', reason: '9 ชั่วโมง = 1 วัน แม้คืนก่อน 14:00', note: 'คืนรถเรียบร้อย' },
-  { number: 'FUNCH-DEMO-008', car: 'la-model3', user: 'emily', start: '2026-11-30T10:00:00-08:00', end: '2026-11-30T15:00:00-08:00', days: 1, hours: 0, status: 'APPROVED', reason: 'ใช้เวลา 15:00 ของ Los Angeles สำหรับกฎตัดรอบ', note: 'ตรวจสอบใบขับขี่แล้ว' },
-  { number: 'FUNCH-DEMO-009', car: 'singapore-sienta', user: 'somchai', start: '2026-12-01T10:00:00+08:00', end: '2026-12-01T14:00:00+08:00', days: 0, hours: 4, status: 'PENDING', reason: 'คืนตรง 14:00 ยังคิดรายชั่วโมง' },
-  { number: 'FUNCH-DEMO-010', car: 'tokyo-harrier', user: 'somchai', start: '2026-11-01T10:00:00+09:00', end: '2026-11-03T15:00:00+09:00', days: 3, hours: 0, status: 'COMPLETED', reason: 'ทริป 2 วัน 5 ชั่วโมง คิด 3 วันเต็ม', note: 'คืนรถเรียบร้อย' },
-  { number: 'FUNCH-DEMO-011', car: 'tokyo-corolla-cross', user: 'somchai', start: '2026-12-02T10:00:00+09:00', end: '2026-12-02T12:00:00+09:00', days: 0, hours: 2, status: 'PENDING', reason: 'ตัวอย่างรับและคืนต่างสถานที่ในเมืองเดียวกัน', dropoff: 'tokyo-station' },
+  { number: 'CarRental-DEMO-001', car: 'tokyo-harrier', user: 'somchai', start: '2026-11-24T10:00:00+09:00', end: '2026-11-26T15:00:00+09:00', days: 3, hours: 0, status: 'PENDING', reason: 'คืนหลัง 14:00 คิดเป็น 3 วันเต็ม' },
+  { number: 'CarRental-DEMO-002', car: 'tokyo-serena', user: 'new-member', start: '2026-11-27T10:00:00+09:00', end: '2026-11-29T15:00:00+09:00', days: 3, hours: 0, status: 'PENDING', source: 'REGISTER_AND_BOOK', reason: 'สมาชิกใหม่พร้อมจอง รอแอดมินอนุมัติ' },
+  { number: 'CarRental-DEMO-003', car: 'tokyo-model3', user: 'emily', start: '2026-11-27T10:00:00+09:00', end: '2026-11-28T11:00:00+09:00', days: 1, hours: 1, status: 'APPROVED', reason: '1 วัน 1 ชั่วโมง', note: 'ตรวจสอบเอกสารแล้ว อนุมัติโดยแอดมิน' },
+  { number: 'CarRental-DEMO-004', car: 'bangkok-city', user: 'somchai', start: '2026-11-10T10:00:00+07:00', end: '2026-11-10T12:00:00+07:00', days: 0, hours: 2, status: 'COMPLETED', reason: '10:00–12:00 = 2 ชั่วโมง', note: 'คืนรถเรียบร้อย' },
+  { number: 'CarRental-DEMO-005', car: 'phuket-yaris-cross', user: 'new-member', start: '2026-11-28T10:00:00+07:00', end: '2026-11-28T15:00:00+07:00', days: 1, hours: 0, status: 'REJECTED', source: 'REGISTER_AND_BOOK', reason: 'คืนเกิน 14:00 = 1 วัน', note: 'ข้อมูลใบขับขี่ไม่ครบถ้วน' },
+  { number: 'CarRental-DEMO-006', car: 'london-bmw', user: 'emily', start: '2026-11-28T10:00:00+00:00', end: '2026-11-29T11:00:00+00:00', days: 1, hours: 1, status: 'CANCELLED', reason: '1 วัน 1 ชั่วโมง', note: 'ลูกค้ายกเลิกก่อนการอนุมัติ' },
+  { number: 'CarRental-DEMO-007', car: 'frankfurt-modely', user: 'emily', start: '2026-11-05T04:00:00+01:00', end: '2026-11-05T13:00:00+01:00', days: 1, hours: 0, status: 'COMPLETED', reason: '9 ชั่วโมง = 1 วัน แม้คืนก่อน 14:00', note: 'คืนรถเรียบร้อย' },
+  { number: 'CarRental-DEMO-008', car: 'la-model3', user: 'emily', start: '2026-11-30T10:00:00-08:00', end: '2026-11-30T15:00:00-08:00', days: 1, hours: 0, status: 'APPROVED', reason: 'ใช้เวลา 15:00 ของ Los Angeles สำหรับกฎตัดรอบ', note: 'ตรวจสอบใบขับขี่แล้ว' },
+  { number: 'CarRental-DEMO-009', car: 'singapore-sienta', user: 'somchai', start: '2026-12-01T10:00:00+08:00', end: '2026-12-01T14:00:00+08:00', days: 0, hours: 4, status: 'PENDING', reason: 'คืนตรง 14:00 ยังคิดรายชั่วโมง' },
+  { number: 'CarRental-DEMO-010', car: 'tokyo-harrier', user: 'somchai', start: '2026-11-01T10:00:00+09:00', end: '2026-11-03T15:00:00+09:00', days: 3, hours: 0, status: 'COMPLETED', reason: 'ทริป 2 วัน 5 ชั่วโมง คิด 3 วันเต็ม', note: 'คืนรถเรียบร้อย' },
+  { number: 'CarRental-DEMO-011', car: 'tokyo-corolla-cross', user: 'somchai', start: '2026-12-02T10:00:00+09:00', end: '2026-12-02T12:00:00+09:00', days: 0, hours: 2, status: 'PENDING', reason: 'ตัวอย่างรับและคืนต่างสถานที่ในเมืองเดียวกัน', dropoff: 'tokyo-station' },
 ];
 
 export const bookings = bookingSpecs.map((spec) => {
